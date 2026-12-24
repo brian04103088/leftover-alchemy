@@ -1,0 +1,191 @@
+{
+  "readonly": {
+    "version": "V5.0",
+    "chrome": "159.0.8154.59",
+    "checks": [
+      {
+        "url": "http://localhost:5173/#preview",
+        "width": 1380,
+        "bundle": "/assets/index-Dmg1B1f6.js",
+        "apiRequests": 0,
+        "nonGetRequests": 0,
+        "externalRequests": 0,
+        "cookies": 0,
+        "webStorageWrites": 0,
+        "webStorageEntries": 0,
+        "afterCancel": 0.4,
+        "trialRemaining": 0.75,
+        "disabledAfterExpiry": 3,
+        "resetAfterReload": true
+      },
+      {
+        "url": "http://localhost:5173/#preview",
+        "width": 390,
+        "bundle": "/assets/index-Dmg1B1f6.js",
+        "apiRequests": 0,
+        "nonGetRequests": 0,
+        "externalRequests": 0,
+        "cookies": 0,
+        "webStorageWrites": 0,
+        "webStorageEntries": 0,
+        "afterCancel": 0.4,
+        "trialRemaining": 0.75,
+        "disabledAfterExpiry": 3,
+        "resetAfterReload": true
+      },
+      {
+        "url": "http://127.0.0.1:5173/#preview",
+        "width": 1380,
+        "bundle": "/assets/index-Dmg1B1f6.js",
+        "apiRequests": 0,
+        "nonGetRequests": 0,
+        "externalRequests": 0,
+        "cookies": 0,
+        "webStorageWrites": 0,
+        "webStorageEntries": 0,
+        "afterCancel": 0.4,
+        "trialRemaining": 0.75,
+        "disabledAfterExpiry": 3,
+        "resetAfterReload": true
+      },
+      {
+        "url": "http://127.0.0.1:5173/#preview",
+        "width": 390,
+        "bundle": "/assets/index-Dmg1B1f6.js",
+        "apiRequests": 0,
+        "nonGetRequests": 0,
+        "externalRequests": 0,
+        "cookies": 0,
+        "webStorageWrites": 0,
+        "webStorageEntries": 0,
+        "afterCancel": 0.4,
+        "trialRemaining": 0.75,
+        "disabledAfterExpiry": 3,
+        "resetAfterReload": true
+      }
+    ]
+  },
+  "chrome": {
+    "version": "V5.0",
+    "browser": "159.0.8154.59",
+    "report": [
+      {
+        "width": 1380,
+        "mode": "preview",
+        "input": "keyboard",
+        "apiCalls": 0,
+        "externalRequests": 0,
+        "storageEntries": 0,
+        "eligibleCounts": [
+          3,
+          2,
+          0
+        ],
+        "simulatedRemaining": 0.75
+      },
+      {
+        "width": 390,
+        "mode": "preview",
+        "input": "tap",
+        "apiCalls": 0,
+        "externalRequests": 0,
+        "storageEntries": 0,
+        "eligibleCounts": [
+          3,
+          2,
+          0
+        ],
+        "simulatedRemaining": 0.75
+      },
+      {
+        "width": 1380,
+        "mode": "workflow",
+        "input": "keyboard",
+        "priority": [
+          "白飯",
+          "豆腐",
+          "白飯",
+          "豆腐"
+        ],
+        "recipe": "蘑菇湯飯",
+        "cancelWrites": 0,
+        "overdrawWrites": 0,
+        "unitMismatch": 409,
+        "confirmed": 200,
+        "retryDeducted": false,
+        "wrongMode": 422,
+        "tofuRemaining": 0.75,
+        "expiredObservationWrites": 0,
+        "observation": 201,
+        "private": true,
+        "campusCoordinatesSent": false
+      },
+      {
+        "width": 390,
+        "mode": "workflow",
+        "input": "tap",
+        "priority": [
+          "白飯",
+          "豆腐",
+          "白飯",
+          "豆腐"
+        ],
+        "recipe": "蘑菇湯飯",
+        "cancelWrites": 0,
+        "overdrawWrites": 0,
+        "unitMismatch": 409,
+        "confirmed": 200,
+        "retryDeducted": false,
+        "wrongMode": 422,
+        "tofuRemaining": 0.75,
+        "expiredObservationWrites": 0,
+        "observation": 201,
+        "private": true,
+        "campusCoordinatesSent": false
+      }
+    ]
+  },
+  "webkit": {
+    "version": "V5.0",
+    "browser": "26.5",
+    "report": [
+      {
+        "width": 390,
+        "mode": "preview",
+        "input": "tap",
+        "apiCalls": 0,
+        "externalRequests": 0,
+        "storageEntries": 0,
+        "eligibleCounts": [
+          3,
+          2,
+          0
+        ],
+        "simulatedRemaining": 0.75
+      },
+      {
+        "width": 390,
+        "mode": "workflow",
+        "input": "tap",
+        "priority": [
+          "白飯",
+          "豆腐",
+          "白飯",
+          "豆腐"
+        ],
+        "recipe": "蘑菇湯飯",
+        "cancelWrites": 0,
+        "overdrawWrites": 0,
+        "unitMismatch": 409,
+        "confirmed": 200,
+        "retryDeducted": false,
+        "wrongMode": 422,
+        "tofuRemaining": 0.75,
+        "expiredObservationWrites": 0,
+        "observation": 201,
+        "private": true,
+        "campusCoordinatesSent": false
+      }
+    ]
+  }
+}

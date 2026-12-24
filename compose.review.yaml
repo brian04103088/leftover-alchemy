@@ -1,0 +1,18 @@
+# Optional password-protected entrance. Only the web container sees the hash.
+services:
+  web:
+    volumes:
+      - type: bind
+        source: ./scripts/review.nginx.conf
+        target: /etc/nginx/review.d/entry.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./.review/entry.htpasswd
+        target: /etc/nginx/review.htpasswd
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/_ready"]

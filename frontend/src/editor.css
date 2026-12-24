@@ -1,0 +1,155 @@
+.entry-presets {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 20px;
+}
+.entry-presets button {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--paper);
+  color: var(--forest);
+  padding: 8px 0;
+  flex-direction: column;
+  font-size: 14px;
+  font-weight: 600;
+  gap: 3px;
+}
+.entry-presets button:hover,
+.entry-presets button:focus-visible {
+  background: var(--soft);
+}
+.entry-form fieldset {
+  scroll-margin: 32px 0 110px;
+}
+.entry-form .entry-actions {
+  position: sticky;
+  bottom: -24px;
+  padding: 14px 0 22px;
+  margin: 0 0 -20px;
+  background: white;
+  box-shadow: 0 -8px 10px white;
+  z-index: 1;
+}
+.scan-intro .actions {
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.scan-intro .actions button {
+  flex: 1;
+  padding: 10px 4px;
+}
+.scan-help {
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: var(--soft);
+  color: var(--forest);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.scan-help:empty {
+  display: none;
+}
+.scan-progress {
+  color: var(--forest);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.scan-group {
+  margin: 12px 0;
+}
+.scan-label {
+  padding: 10px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--forest);
+  background: var(--soft);
+}
+.scan-thumbnail {
+  width: 84px;
+  height: 84px;
+  overflow: hidden;
+  flex-shrink: 0;
+  cursor: zoom-in;
+  background: white;
+  border-radius: 10px;
+}
+.scan-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.scan-label.expanded {
+  flex-wrap: wrap;
+}
+.scan-label.expanded .scan-thumbnail {
+  height: min(270px, 38dvh);
+  width: 100%;
+  cursor: zoom-out;
+}
+.scan-tools {
+  display: grid;
+  gap: 4px;
+  justify-items: end;
+}
+.scan-tools button.text {
+  min-height: 36px;
+  padding: 0 5px;
+  font-size: 14px;
+  gap: 4px;
+  white-space: nowrap;
+}
+.scan-tools svg.lucide {
+  width: 16px;
+}
+.scan-label p {
+  font-size: 13px;
+  color: #425d4b;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 680px) {
+  .entry-form .entry-actions {
+    bottom: -18px;
+    margin-bottom: -16px;
+    padding-bottom: 16px;
+  }
+  .entry-presets {
+    margin-bottom: 14px;
+    gap: 5px;
+  }
+  .entry-presets button {
+    border-radius: 12px;
+    font-size: 13px;
+  }
+  .scan-label {
+    gap: 8px;
+  }
+  .scan-thumbnail {
+    width: 68px;
+    height: 68px;
+  }
+}
+@media (max-width: 370px) {
+  .entry-form .entry-actions .primary {
+    padding-inline: 6px;
+    font-size: 14px;
+  }
+  .scan-intro .actions button {
+    font-size: 14px;
+  }
+  .scan-thumbnail {
+    width: 52px;
+    height: 52px;
+  }
+  .scan-tools button.text {
+    padding: 0;
+    font-size: 13px;
+  }
+}

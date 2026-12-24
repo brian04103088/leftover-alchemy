@@ -1,0 +1,144 @@
+.radar-results {
+  scroll-margin-top: 16px;
+  border-radius: 20px;
+}
+.card.official-panel {
+  padding-bottom: 21px;
+}
+.official-panel .heading {
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-bottom: 14px;
+}
+.official-panel .heading p {
+  color: #53655c;
+  font-size: 14px;
+  text-wrap: pretty;
+}
+.lookup-guides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.lookup-brand {
+  --ink: #16583c;
+  color: var(--ink);
+  background: #edf7ef;
+  border-radius: 18px;
+  padding: 5px 18px 6px;
+}
+.lookup-brand.seven {
+  --ink: #92401e;
+  background: #fff2e5;
+}
+.lookup-brand a,
+.store-lookup a {
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 650;
+  gap: 3px;
+  border-radius: 6px;
+}
+.lookup-brand a:hover,
+.store-lookup a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.lookup-brand > a {
+  width: 100%;
+}
+.lookup-brand > a strong {
+  margin-right: auto;
+  font-size: 18px;
+}
+.lookup-brand svg.lucide,
+.store-lookup svg.lucide {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.1;
+}
+.lookup-brand p {
+  color: var(--dark);
+  font-size: 15px;
+  margin-bottom: 7px;
+  text-wrap: balance;
+}
+.lookup-apps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 14px;
+  border-top: 1px solid #435a401a;
+}
+.lookup-apps span {
+  color: #505c55;
+  font-size: 13px;
+  padding: 5px 0;
+}
+.lookup-apps > :first-child {
+  margin-right: auto;
+}
+.store-lookup a {
+  color: var(--forest);
+  text-align: left;
+  justify-content: flex-start;
+}
+.store-guide {
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #435a4024;
+}
+.store-guide span {
+  color: var(--forest);
+  font-weight: 700;
+  -webkit-user-select: all;
+  user-select: all;
+}
+.lookup-apps a {
+  min-width: 44px;
+}
+.shop-check summary b {
+  -webkit-user-select: text;
+  user-select: text;
+}
+@media (max-width: 740px) {
+  .card.official-panel {
+    padding: 14px;
+  }
+  .official-panel .heading {
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .official-panel .heading p,
+  .lookup-apps span {
+    font-size: 13px;
+  }
+  .lookup-guides {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .lookup-brand {
+    padding: 0 12px;
+    border-radius: 14px;
+  }
+  .lookup-brand > a strong {
+    font-size: 16px;
+  }
+  .lookup-brand p,
+  .lookup-brand a,
+  .store-lookup a {
+    font-size: 13px;
+  }
+  .lookup-apps {
+    gap: 0 8px;
+  }
+}
+@media (max-width: 360px) {
+  .lookup-apps > span:first-child {
+    width: 100%;
+    padding-bottom: 0;
+  }
+  .lookup-brand > a strong {
+    font-size: 15px;
+  }
+}

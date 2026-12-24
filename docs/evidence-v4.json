@@ -1,0 +1,73 @@
+{
+  "engine": "chrome",
+  "version": "159.0.8154.59",
+  "online": true,
+  "runs": [
+    {
+      "width": 1380,
+      "interaction": "Enter",
+      "guides": [
+        {
+          "href": "https://nevent.family.com.tw/map/",
+          "title": "FamilyMart 全家便利商店－地圖趣",
+          "http": 200,
+          "noOpener": true,
+          "noReferrer": true
+        },
+        {
+          "href": "https://www.7-11.com.tw/event/lovefood/",
+          "title": "7-ELEVEN｜i珍食",
+          "http": 200,
+          "noOpener": true,
+          "noReferrer": true
+        }
+      ],
+      "stores": {
+        "family": 6,
+        "seven": 7
+      },
+      "demoOffers": 4,
+      "personalOffers": 0,
+      "states": [
+        "demo",
+        "noGPS",
+        "campus",
+        "noSearchResults",
+        "emptyFeed"
+      ]
+    },
+    {
+      "width": 390,
+      "interaction": "tap",
+      "guides": [
+        {
+          "href": "https://nevent.family.com.tw/map/",
+          "title": "FamilyMart 全家便利商店－地圖趣",
+          "http": 200,
+          "noOpener": true,
+          "noReferrer": true
+        },
+        {
+          "href": "https://www.7-11.com.tw/event/lovefood/",
+          "title": "7-ELEVEN｜i珍食",
+          "http": 200,
+          "noOpener": true,
+          "noReferrer": true
+        }
+      ],
+      "stores": {
+        "family": 6,
+        "seven": 7
+      },
+      "demoOffers": 4,
+      "personalOffers": 0,
+      "states": [
+        "demo",
+        "noGPS",
+        "campus",
+        "noSearchResults",
+        "emptyFeed"
+      ]
+    }
+  ]
+}

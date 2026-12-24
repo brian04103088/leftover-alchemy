@@ -1,0 +1,19 @@
+# Additional CPU-only planner. No host port, no API key, no user data mounted.
+services:
+  planner:
+    image: ghcr.io/ggml-org/llama.cpp:server@sha256:e3f7294ef852457f7eaebcd34bf021e26a5d3433d5f8f01183787debd3e109ca
+    command: ["--host", "0.0.0.0", "--port", "8080", "-m", "/weights/kitchen.gguf", "-c", "4096", "-t", "4", "-np", "1", "--no-webui", "--no-warmup", "--log-disable"]
+    volumes:
+      - ./backend/models/qwen2.5-0.5b-instruct-q4_k_m.gguf:/weights/kitchen.gguf:ro
+    networks: [inference]
+    restart: unless-stopped
+  api:
+    environment:
+      KITCHEN_AI: qwen
+    networks: [default, inference]
+    depends_on:
+      planner:
+        condition: service_started
+networks:
+  inference:
+    internal: true

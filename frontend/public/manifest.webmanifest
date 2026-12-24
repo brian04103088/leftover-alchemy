@@ -1,0 +1,21 @@
+{
+  "name": "剩食鍊金術",
+  "short_name": "剩食鍊金術",
+  "lang": "zh-Hant-TW",
+  "description": "管理冰箱與即期品，搭配今天的料理。",
+  "start_url": "/",
+  "scope": "/",
+  "id": "/",
+  "display": "standalone",
+  "theme_color": "#f9f8f1",
+  "background_color": "#ffefd4",
+  "icons": [
+    {"src":"/pot-192.png", "type":"image/png", "sizes":"192x192"},
+    {"src":"/pot-512.png", "type":"image/png", "sizes":"512x512", "purpose":"any maskable"}
+  ],
+  "shortcuts": [
+    {"name":"我的冰箱","url":"/#fridge"},
+    {"name":"惜食雷達","url":"/#radar"},
+    {"name":"鍊金室","url":"/#cook"}
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "chrome": {
+    "engine": "chrome",
+    "width": 412,
+    "frames": {
+      "home": {
+        "fps": 30,
+        "p95GapMs": 34,
+        "canvasWidth": 632
+      },
+      "fridge": {
+        "fps": 15,
+        "p95GapMs": 67,
+        "canvasWidth": 632
+      },
+      "cook": {
+        "fps": 30,
+        "p95GapMs": 34,
+        "canvasWidth": 632
+      },
+      "radar": {
+        "fps": 15,
+        "p95GapMs": 67,
+        "canvasWidth": 632
+      }
+    },
+    "meals": [
+      "番茄蛋炒飯",
+      "番茄湯飯"
+    ],
+    "interaction": {
+      "touchDowns": 37,
+      "workerPaints": true
+    },
+    "requests": [
+      [
+        "/api/items/batch",
+        201
+      ],
+      [
+        "/api/scan",
+        200
+      ],
+      [
+        "/api/scan",
+        200
+      ],
+      [
+        "/api/scan",
+        200
+      ],
+      [
+        "/api/recipe",
+        200
+      ],
+      [
+        "/api/recipe",
+        200
+      ]
+    ]
+  },
+  "webkit": {
+    "engine": "webkit",
+    "width": 390,
+    "frames": {
+      "home": {
+        "fps": 28.6,
+        "p95GapMs": 51,
+        "canvasWidth": 632
+      },
+      "fridge": {
+        "fps": 15,
+        "p95GapMs": 68,
+        "canvasWidth": 504
+      },
+      "cook": {
+        "fps": 20,
+        "p95GapMs": 52,
+        "canvasWidth": 504
+      },
+      "radar": {
+        "fps": 15,
+        "p95GapMs": 69,
+        "canvasWidth": 504
+      }
+    },
+    "meals": [
+      "番茄湯飯",
+      "番茄雞蛋蓋飯"
+    ],
+    "interaction": {
+      "touchDowns": 37,
+      "workerPaints": true
+    },
+    "requests": [
+      [
+        "/api/items/batch",
+        201
+      ],
+      [
+        "/api/scan",
+        200
+      ],
+      [
+        "/api/scan",
+        200
+      ],
+      [
+        "/api/scan",
+        200
+      ],
+      [
+        "/api/recipe",
+        200
+      ],
+      [
+        "/api/recipe",
+        200
+      ]
+    ]
+  },
+  "before": [
+    {
+      "width": 390,
+      "seq": [
+        "剩食鍊金術",
+        "首頁",
+        "我的冰箱",
+        "惜食雷達",
+        "鍊金室",
+        "切換使用模式",
+        "暫停動畫",
+        "開始鍊金",
+        "拍照入庫",
+        "3D",
+        "查看全部"
+      ],
+      "esc": "BODY",
+      "hint": false,
+      "manual": true,
+      "posts": [
+        "/api/items/batch"
+      ]
+    },
+    {
+      "width": 628,
+      "seq": [
+        "剩食鍊金術",
+        "首頁",
+        "我的冰箱",
+        "惜食雷達",
+        "鍊金室",
+        "切換使用模式",
+        "暫停動畫",
+        "開始鍊金",
+        "拍照入庫",
+        "3D",
+        "查看全部"
+      ],
+      "esc": "BODY",
+      "hint": false,
+      "manual": true,
+      "posts": [
+        "/api/items/batch"
+      ]
+    },
+    {
+      "width": 768,
+      "seq": [
+        "剩食鍊金術",
+        "首頁",
+        "我的冰箱",
+        "惜食雷達",
+        "鍊金室",
+        "切換使用模式",
+        "暫停動畫",
+        "開始鍊金",
+        "拍照入庫",
+        "3D",
+        "查看全部"
+      ],
+      "esc": "BODY",
+      "hint": false,
+      "manual": true,
+      "posts": [
+        "/api/items/batch"
+      ]
+    },
+    {
+      "width": 1380,
+      "seq": [
+        "剩食鍊金術",
+        "首頁",
+        "我的冰箱",
+        "惜食雷達",
+        "鍊金室",
+        "切換使用模式",
+        "暫停動畫",
+        "開始鍊金",
+        "拍照入庫",
+        "3D",
+        "查看全部"
+      ],
+      "esc": "BODY",
+      "hint": false,
+      "manual": true,
+      "posts": [
+        "/api/items/batch"
+      ]
+    }
+  ],
+  "after": [
+    {
+      "width": 390,
+      "seq": [
+        "剩食鍊金術",
+        "切換使用模式",
+        "暫停動畫",
+        "3D",
+        "開始鍊金",
+        "拍照入庫",
+        "查看全部",
+        "白飯\n1 碗\n今天到期",
+        "番茄\n2 顆\n明天到期",
+        "青蔥\n2 根\n還有 2 天",
+        "雞蛋\n3 顆\n還有 4 天"
+      ],
+      "esc": "拍照入庫",
+      "hint": true,
+      "manual": true,
+      "posts": [
+        "/api/items/batch"
+      ]
+    },
+    {
+      "width": 628,
+      "seq": [
+        "剩食鍊金術",
+        "切換使用模式",
+        "暫停動畫",
+        "3D",
+        "開始鍊金",
+        "拍照入庫",
+        "查看全部",
+        "白飯\n1 碗\n今天到期",
+        "番茄\n2 顆\n明天到期",
+        "青蔥\n2 根\n還有 2 天",
+        "雞蛋\n3 顆\n還有 4 天"
+      ],
+      "esc": "拍照入庫",
+      "hint": true,
+      "manual": true,
+      "posts": [
+        "/api/items/batch"
+      ]
+    },
+    {
+      "width": 768,
+      "seq": [
+        "剩食鍊金術",
+        "切換使用模式",
+        "暫停動畫",
+        "開始鍊金",
+        "拍照入庫",
+        "3D",
+        "查看全部",
+        "白飯\n1 碗\n今天到期",
+        "番茄\n2 顆\n明天到期",
+        "青蔥\n2 根\n還有 2 天",
+        "雞蛋\n3 顆\n還有 4 天"
+      ],
+      "esc": "拍照入庫",
+      "hint": true,
+      "manual": true,
+      "posts": [
+        "/api/items/batch"
+      ]
+    },
+    {
+      "width": 1380,
+      "seq": [
+        "剩食鍊金術",
+        "首頁",
+        "我的冰箱",
+        "惜食雷達",
+        "鍊金室",
+        "切換使用模式",
+        "暫停動畫",
+        "開始鍊金",
+        "拍照入庫",
+        "3D",
+        "查看全部"
+      ],
+      "esc": "拍照入庫",
+      "hint": true,
+      "manual": true,
+      "posts": [
+        "/api/items/batch"
+      ]
+    }
+  ],
+  "planner": [
+    "auto 蘑菇湯飯 17 → 蘑菇雞蛋蓋飯 14 PASS",
+    "quick 蘑菇雞蛋蓋飯 14 → 蘑菇蛋炒飯 16 PASS",
+    "soup 蘑菇湯飯 17 → 番茄清湯配飯 19 PASS",
+    "light 番茄清燴飯 20 → 番茄鹹粥 29 PASS",
+    "protein 蘑菇湯飯 17 → 蘑菇雞蛋蓋飯 14 PASS"
+  ],
+  "bounds": [
+    "PASS 390 { latitude: 25.1755, longitude: 121.45 } input [ 490, 499, 500, 501, 510 ] visible [ '測試品490', '測試品499', '測試品500' ] 3 clickable pins",
+    "PASS 628 { latitude: 25.1755, longitude: 121.45 } input [ 490, 499, 500, 501, 510 ] visible [ '測試品490', '測試品499', '測試品500' ] 3 clickable pins"
+  ],
+  "writes": [
+    {
+      "stage": "first visit",
+      "method": "POST",
+      "route": "/api/items/batch",
+      "status": 201,
+      "mode": "demo"
+    },
+    {
+      "stage": "generate 1",
+      "method": "POST",
+      "route": "/api/recipe",
+      "status": 200,
+      "mode": "demo"
+    },
+    {
+      "stage": "discard suggestion",
+      "method": "POST",
+      "route": "/api/scan",
+      "status": 200,
+      "mode": "demo"
+    },
+    {
+      "stage": "confirm input",
+      "method": "POST",
+      "route": "/api/items/batch",
+      "status": 201,
+      "mode": "demo"
+    },
+    {
+      "stage": "generate 2",
+      "method": "POST",
+      "route": "/api/recipe",
+      "status": 200,
+      "mode": "demo"
+    },
+    {
+      "stage": "undo test item",
+      "method": "DELETE",
+      "route": "/api/items/{id}",
+      "status": 204,
+      "mode": "demo"
+    }
+  ],
+  "workflows": [
+    "PASS 1380",
+    "PASS 390 reduced motion, manual play, reload and restore",
+    "PASS 390",
+    "PASS 320"
+  ],
+  "map": [
+    "map tiles 12",
+    "PASS 1380"
+  ]
+}

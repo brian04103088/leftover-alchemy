@@ -1,0 +1,17 @@
+*
+!scripts/
+scripts/*
+!scripts/setup_vision.py
+!backend/
+backend/*
+!backend/*.py
+!backend/requirements.txt
+!backend/*.npz
+!backend/models/
+backend/models/*
+!backend/models/vision_model_quantized.onnx
+!frontend/
+frontend/*
+!frontend/src/
+frontend/src/*
+!frontend/src/campusStores.json

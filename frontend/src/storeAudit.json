@@ -1,0 +1,29 @@
+{
+  "files": {
+    "registry": "b98708a01f566d13ea6a1135c9e911f817128ad1ced8d55b55a824fe1af844e2",
+    "addresses": "4a2484528a61922ec0ea6d41f9039452d17a52c188c58f0d09ac49a7bfc16726",
+    "atm": "f31fd23db531de8b982617313906be7cbe29835e81af181771b5df5ee0ceb3be",
+    "bundled": "b1ff76f06c464ccbcfc02ea96257658b5427655222b7433907a619b458640140"
+  },
+  "sources": {
+    "registry": "https://data.gov.tw/dataset/32086",
+    "addresses": "https://data.gov.tw/dataset/168887",
+    "atm": "https://data.gov.tw/dataset/175482",
+    "family": "https://nevent.family.com.tw/0503_Ichiban/"
+  },
+  "signs": {
+    "gcis-84703882": "atm",
+    "gcis-80358058": "atm",
+    "gcis-90542907": "atm",
+    "gcis-28428595": "atm",
+    "gcis-89392578": "atm",
+    "gcis-28983740": "atm",
+    "gcis-53676729": "atm",
+    "gcis-83360135": "family",
+    "gcis-80338737": "atm",
+    "gcis-24817910": "atm",
+    "gcis-28991663": "atm",
+    "gcis-27250682": "atm",
+    "gcis-89128917": "atm"
+  }
+}

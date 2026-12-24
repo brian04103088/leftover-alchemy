@@ -1,0 +1,208 @@
+.offer-map {
+  --om-pine: #164e39;
+  --om-leaf: #218661;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  height: 300px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #edf6e6;
+  color: var(--om-pine);
+}
+.offer-map .om-map {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  font-family: inherit;
+  background:
+    linear-gradient(90deg, #73986826 1px, transparent 1px),
+    linear-gradient(#73986826 1px, transparent 1px), #eef6e8;
+  background-size: 28px 28px;
+  background-position: center;
+}
+.offer-map .om-legend,
+.offer-map .om-reset,
+.offer-map .leaflet-control-zoom,
+.offer-map .om-caption {
+  border: none;
+  border-radius: 12px;
+  box-shadow:
+    0 2px 8px #193e3324,
+    0 0 0 1px #183e2312;
+  background: #fffef9;
+  color: var(--om-pine);
+}
+.offer-map .om-reset,
+.offer-map .om-legend {
+  position: absolute;
+  top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0;
+}
+.offer-map .om-legend {
+  pointer-events: none;
+  left: 10px;
+  min-height: 30px;
+  padding: 0 10px;
+  font:
+    700 12px/1.2 system-ui,
+    sans-serif;
+}
+.offer-map .om-legend small {
+  border-left: 1px solid #bbd6cb;
+  padding-left: 6px;
+  font-size: 11px;
+}
+.offer-map .om-origin,
+.offer-map .om-legend span {
+  display: block;
+  background: var(--om-leaf);
+  box-shadow:
+    0 0 0 5px #21866128,
+    0 2px 5px #154e3f29;
+  border-radius: 100%;
+  border: 2.5px solid white;
+  box-sizing: border-box;
+}
+.offer-map .om-legend span {
+  width: 9px;
+  height: 9px;
+  box-shadow: 0 0 0 2px #21866122;
+  border: 0;
+}
+.offer-map .om-reset {
+  right: 10px;
+  width: 38px;
+  height: 38px;
+  min-height: 0;
+  cursor: pointer;
+}
+.offer-map .leaflet-control-zoom {
+  overflow: hidden;
+}
+.offer-map .leaflet-control-zoom a {
+  background-color: transparent;
+  color: var(--om-pine);
+  width: 34px;
+  height: 34px;
+  line-height: 34px;
+}
+.offer-map .leaflet-control-zoom a:hover,
+.offer-map .om-reset:hover {
+  background: #eaffd1;
+}
+.offer-map .om-shop {
+  position: absolute;
+  inset: 5px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #fffef9;
+  background: linear-gradient(150deg, #ff923e, #e84f19);
+  box-shadow: 0 3px 6px #76320c38;
+  border-radius: 50%;
+}
+.offer-map .om-shop::before,
+.offer-map .om-shop::after {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+}
+.offer-map .om-shop::before {
+  width: 14px;
+  height: 10px;
+  top: 10px;
+  border: 2px solid #fffefd;
+  border-top: none;
+  border-radius: 0 0 2px 2px;
+}
+.offer-map .om-shop::after {
+  top: 6px;
+  width: 17px;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, #fff 0 4px, #ffe4aa 4px 7px);
+  clip-path: polygon(
+    12% 0,
+    88% 0,
+    100% 88%,
+    75% 100%,
+    52% 86%,
+    27% 100%,
+    0 86%
+  );
+}
+.offer-map .om-caption {
+  position: absolute;
+  width: max-content;
+  max-width: 120px;
+  height: 24px;
+  box-sizing: border-box;
+  padding: 0 7px;
+  border-radius: 9px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font:
+    700 12px/24px system-ui,
+    sans-serif;
+}
+.offer-map .om-pin:is(:hover, :focus-visible) .om-shop {
+  background: var(--om-pine);
+  transform: scale(1.08);
+}
+.offer-map .om-pin:focus-visible,
+.offer-map .om-reset:focus-visible {
+  outline: 3px solid var(--om-pine);
+  outline-offset: 1px;
+  border-radius: 50%;
+}
+.offer-map .om-cluster .om-shop {
+  inset: 2px;
+  color: white;
+  font:
+    750 16px/1 system-ui,
+    sans-serif;
+  background: #17593e;
+  box-shadow:
+    0 0 0 4px #1b6e4430,
+    0 3px 6px #294d2b35;
+}
+.offer-map .om-cluster .om-shop::before,
+.offer-map .om-cluster .om-shop::after {
+  content: none;
+}
+.offer-map .om-caption {
+  pointer-events: none;
+}
+.cluster-choice {
+  min-height: 54px;
+  justify-content: space-between;
+}
+.offer-map .leaflet-control-attribution {
+  padding: 1px 6px;
+  font-size: 10px;
+  background: #fffef9ed;
+  color: #314e42;
+}
+.offer-map .leaflet-control-attribution a {
+  color: #145c47;
+  text-decoration: underline;
+}
+.offer-map .om-enable {
+  position: absolute;
+  bottom: 8px;
+  right: 9px;
+  z-index: 1;
+  padding: 8px 11px;
+  min-height: 44px;
+  border-radius: 12px;
+  background: #fffefa;
+  color: var(--forest);
+  box-shadow: 0 2px 8px #193e3324;
+  font-size: 13px;
+  font-weight: 650;
+}
