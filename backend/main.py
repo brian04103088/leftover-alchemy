@@ -182,11 +182,18 @@ def insert_items(db: Session, key: str, inputs: list[ItemInput]) -> list[dict]:
 
 
 def create_app(database_url: str | None = None) -> FastAPI:
+    if database_url is None:
+        try:
+            from dotenv import load_dotenv
+        except ImportError:
+            pass
+        else:
+            load_dotenv(override=False)
     feed = os.getenv("OFFERS_FEED_URL", "").strip()
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
-        engine = open_database(database_url or os.getenv("DATABASE_URL"))
+        engine = open_database(database_url)
         app.state.sessions = sessionmaker(engine)
         workers = [asyncio.create_task(radar.cleanup_loop(app.state.sessions))]
         if feed:

@@ -2,12 +2,13 @@
 
 from datetime import date, datetime
 from decimal import Decimal
+import os
 from pathlib import Path
 
 from sqlalchemy import (
     CheckConstraint, DateTime, ForeignKey, Numeric, String, create_engine, event, inspect
 )
-from sqlalchemy.engine import Engine, make_url
+from sqlalchemy.engine import Engine, URL, make_url
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from sqlalchemy.pool import QueuePool
 
@@ -86,12 +87,42 @@ class Visit(Base):
     valid_until: Mapped[datetime] = mapped_column(DateTime)
 
 
-def open_database(url: str | None) -> Engine:
-    if not url:
+def resolve_database_url(url: str | URL | None = None) -> str | URL | None:
+    """Resolve explicit URL, DATABASE_URL, or department DB_* env vars."""
+    if url:
+        return url
+    explicit = os.getenv("DATABASE_URL", "").strip()
+    if explicit:
+        return explicit
+    host = os.getenv("DB_HOST", "").strip()
+    user = os.getenv("DB_USER", "").strip()
+    name = os.getenv("DB_NAME", "").strip()
+    password = os.getenv("DB_PASSWORD")
+    port_raw = os.getenv("DB_PORT", "").strip()
+    if not any((host, user, name, password, port_raw)):
+        return None
+    missing = [k for k, v in (("DB_HOST", host), ("DB_USER", user), ("DB_NAME", name)) if not v]
+    if missing:
+        raise ValueError(f"資料庫環境變數不完整，缺少：{', '.join(missing)}")
+    port = int(port_raw) if port_raw else 3306
+    return URL.create(
+        "mysql+pymysql",
+        username=user,
+        password=password or "",
+        host=host,
+        port=port,
+        database=name,
+        query={"charset": "utf8mb4"},
+    )
+
+
+def open_database(url: str | URL | None) -> Engine:
+    resolved = resolve_database_url(url)
+    if not resolved:
         folder = Path(__file__).parent / "data"
         folder.mkdir(exist_ok=True)
-        url = f"sqlite:///{folder / 'fridge.db'}"
-    config = make_url(url)
+        resolved = f"sqlite:///{folder / 'fridge.db'}"
+    config = make_url(resolved)
     options = {}
     if config.get_backend_name() == "sqlite":
         options["connect_args"] = {"check_same_thread": False, "timeout": 10}
