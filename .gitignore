@@ -23,3 +23,4 @@ output/
 playwright-report/
 .pnpm-store/
 .v51-*/
+.pids/

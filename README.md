@@ -1,14 +1,37 @@
-# 剩食鍊金術 V5.1
+# 剩食鍊金術 V5.1（Leftover Alchemy）
 
-淡江大學資管三 C 第 2 組｜系統分析與設計
+淡江大學資管三 C 第 2 組｜系統分析與設計期末專題
 
-先用冰箱裡的食材決定今天煮什麼，需要時再找附近能搭配的即期品。網站提供繁體中文桌機與手機版，不需要註冊或付費 API 金鑰。
+先用冰箱裡快到期的食材決定今天煮什麼，需要時再找附近 500 公尺內能搭配的即期品。專為外宿學生與小資租屋族打造的繁體中文 Mobile-first Web App，**$0 成本（全本機免費模型）、無須註冊或付費 API 金鑰**。
 
-**獨立唯讀驗收請直接開啟 [http://localhost:5173/#preview](http://localhost:5173/#preview)**。保留網址最後的 `#preview`，畫面會顯示「V5.1 · 唯讀體驗」。可修改模擬豆腐效期、試填三家虛構門市的紀錄、調整料理用量和試算餘量。留在此頁不會載入帳戶冰箱、建立示範食材或送出 API 請求。一般首頁首次進入會建立示範庫存，並註冊 Service Worker（`sw.js`）快取靜態外殼以支援離線冷啟動（不快取 `/api/*`）。
+## 專題核心亮點一覽
+
+| 面向 | 實作成果與驗證證據 |
+| --- | --- |
+| **四大核心模組** | ① 首頁「今晚先救哪一樣？」效期優先推薦與飲食條件篩選 ② **我的冰箱** AI 拍照入庫與 CRUD ③ **惜食雷達** 500m 篩選、淡江 13 門市門牌與官方查詢入口 ④ **AI 鍊金室** 5 種偏好配餐、營養估算與烹飪後原子扣庫存 |
+| **免費本機 AI 辨識** | 本機 ONNX Runtime 執行 **CLIP ViT-B/32**（38 種食材、單次最多 4 張、照片不上雲也不寫入資料庫）；28 張實拍對照將非食材誤判由 `6/11` 降至 `1/11`（詳見[照片小樣本測試](docs/vision-evaluation.md)） |
+| **互動 3D 與行動體驗** | 即時繪製 3D 鍋具／冰箱／門市／料理場景（支援拖曳、暫停、Web Worker 與 Reduced Motion）；內建 PWA 靜態外殼快取（`sw.js`，略過 `/api/*`）與手機窄螢幕防遮擋版面 |
+| **資料精準與合規設計** | MySQL 經緯度升級為 `DECIMAL(16,13)` 修正 500m 浮點邊界誤差；現場觀察採 10 分鐘時效自動清理；合規提供全家地圖趣與 7-ELEVEN i珍食官方查詢指引，不爬蟲也不混充官方庫存 |
+| **系統分析與自動化驗證** | 備妥 **9 類共 14 張系統圖表**（[系統設計與圖表](docs/design.md)）；**319 項自動化測試全數通過**（後端 Pytest 270 項 ＋ 前端 Vitest 49 項），另含唯讀隔離、鍵盤無障礙與跨瀏覽器腳本 |
+| **開箱即用與資料保護** | 免登入匿名 Cookie 隔離（示範模式／個人模式雙冰箱獨立），烹飪扣庫存具 `request_id` 冪等防呆；系上 Container 正式入口網址請見期末報告第一頁 |
+
+**獨立唯讀驗收請直接開啟 `#preview`（本機為 [http://localhost:5173/#preview](http://localhost:5173/#preview)）**。保留網址最後的 `#preview`，畫面會顯示「V5.1 · 唯讀體驗」。可修改模擬豆腐效期、試填三家虛構門市的紀錄、調整料理用量和試算餘量。留在此頁不會載入帳戶冰箱、建立示範食材或送出 API 請求。一般首頁首次進入會建立示範庫存，並註冊 Service Worker（`sw.js`）快取靜態外殼以支援離線冷啟動（不快取 `/api/*`）。
 
 [V5 操作驗收與測試證據](docs/tonight.md)　·　[V4 官方查詢與驗收](docs/official.md)　·　[四項開發與課程驗收](docs/quality.md)　·　[操作手冊](docs/manual.md)　·　[系統設計與圖表](docs/design.md)　·　[API 與資料契約](backend/README.md)　·　[門市資料來源](docs/sources.md)　·　[實地觀察資料](docs/observations.md)　·　[照片小樣本測試](docs/vision-evaluation.md)　·　[測試紀錄與交付清單](docs/acceptance.md)
 
 ![首頁與今晚的效期推薦](docs/screens/v5/home-1380.png)
+
+## 學校 Container 部署（無 Docker-in-Docker 環境）
+
+本專案已支援系上 Container 的分開環境變數（`DB_HOST`、`DB_PORT`、`DB_USER`、`DB_PASSWORD`、`DB_NAME`，由 `backend/database.py` 以 SQLAlchemy `URL.create` 安全組合）以及零依賴靜態前端服務（Port `3000`）與 FastAPI 後端（Port `8000`）：
+
+```sh
+# 於系上 Container 內的專案目錄執行（需先建立不含於 Git 的本機 .env）
+sh scripts/run_container.sh start
+sh scripts/run_container.sh status
+```
+
+`run_container.sh` 會以自我修復迴圈在背景維持後端（`8000`）與前端（`3000`）運行，若任一程序異常中止會自動於 2 秒後重啟並記錄時間戳。
 
 ## 啟動本機版
 
